@@ -39,6 +39,104 @@ The output will be located in the `/dist` directory — ready for any static hos
 
 ---
 
+# Running OpenDex on Docker
+
+This guide explains how to build and run the **OpenDex** project (a static web app using Tailwind CSS and simple HTML/JS) using Docker.
+
+---
+
+## 🧩 Project Structure
+
+Your project should look like this:
+
+```
+OpenDex/
+├── public/
+│   ├── css/
+│   ├── js/
+│   ├── index.html
+│   ├── manifest.json
+│   └── sw.js
+├── dockerfile
+├── package.json
+├── tailwind.config.js
+└── ...
+```
+
+---
+
+## 🐳 Dockerfile Example
+
+```dockerfile
+# Stage 1: Use a lightweight Nginx image as the base server
+FROM nginx:alpine
+
+# Copy the contents of the public folder (HTML, JS, CSS, manifest, service worker)
+COPY public/ /usr/share/nginx/html/
+
+# Expose Nginx port
+EXPOSE 80
+
+# Run Nginx in foreground mode
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+---
+
+## ⚙️ Build the Docker Image
+
+Run this command from the project root (where the `dockerfile` is located):
+
+```bash
+docker build -t opendex-app .
+```
+
+---
+
+## 🚀 Run the Container
+
+Run the image on port 8081 (or any free port on your host):
+
+```bash
+docker run -d -p 8081:80 --name opendex opendex-app
+```
+
+Then visit:
+
+👉 [http://localhost:8081](http://localhost:8081)
+
+---
+
+## 🧰 Useful Commands
+
+Check running containers:
+```bash
+docker ps
+```
+
+Stop the container:
+```bash
+docker stop opendex
+```
+
+Remove the container:
+```bash
+docker rm opendex
+```
+
+Rebuild the image (after changes):
+```bash
+docker build -t opendex-app .
+```
+
+---
+
+✅ **That’s it!**
+You now have your OpenDex static site running on Docker with Nginx.
+
+
+---
+
 ## 🤝 Contribution Guidelines
 
 We welcome contributions! As an experienced Technical Lead, please ensure all Pull Requests meet the following criteria:
