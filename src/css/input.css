@@ -1,0 +1,82 @@
+/* src/css/input.css */
+
+/* 1. TAILWIND BASE RESETS (MUST be first) */
+@tailwind base;
+
+/* 2. CUSTOM STYLES WRAPPED IN @layer base */
+/* This is the only safe way to inject custom CSS without breaking Tailwind */
+@layer base {
+    /* Custom Font and Background (non-layout styles) */
+    body {
+        font-family: 'Inter', sans-serif;
+        min-height: 100vh;
+        background-color: #f3f4f6; 
+    }
+
+    /* Custom width for the main container (overriding the utility class) */
+    .max-w-5xl {
+        max-width: 95%; 
+    }
+
+    /* Custom component styles */
+    .type-tag {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem; 
+        font-weight: 600; 
+        border-radius: 9999px; 
+        margin-right: 0.35rem;
+        margin-bottom: 0.35rem;
+        display: inline-block;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    .modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-content {
+        background-color: white;
+        border-radius: 0.75rem; 
+        padding: 1.5rem;
+        max-width: 90%;
+        max-height: 90%;
+        overflow-y: auto;
+        position: relative;
+        z-index: 1001;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    #autocomplete-results {
+        border-top: none;
+        z-index: 50; 
+    }
+
+    /* Custom animation (Safe to keep here) */
+    @keyframes pulse-fade {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.85; transform: scale(1.02); }
+    }
+    .animate-pulse-fade {
+        animation: pulse-fade 3s ease-in-out infinite;
+    }
+
+    /* Custom media query (Safe to keep here) */
+    @media (max-width: 1023px) {
+        .evolution-arrow {
+            transform: rotate(90deg); 
+        }
+    }
+} /* END @layer base */
+
+
+/* 3. TAILWIND COMPONENTS */
+@tailwind components;
+
+/* 4. TAILWIND UTILITIES (MUST BE LAST) */
+@tailwind utilities;

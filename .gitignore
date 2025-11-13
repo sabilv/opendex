@@ -1,0 +1,19 @@
+# Dependencies
+/node_modules
+
+# Tailwind CSS Build Artifacts
+/public/css/style.min.css
+
+# Log Files
+npm-debug.log*
+yarn-debug.log*
+.log
+*.log
+
+# Editor/OS Files
+.DS_Store
+.vscode/
+
+# Environment Variables
+.env
+.env.local

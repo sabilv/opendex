@@ -1,0 +1,22 @@
+{
+  "name": "OpenDex - Pokémon Lookup",
+  "short_name": "OpenDex",
+  "description": "A feature-rich Pokémon lookup tool with real-time stats and AI-powered lore/strategy.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff5252",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/images/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
